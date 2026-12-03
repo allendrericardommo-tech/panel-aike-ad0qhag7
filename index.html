@@ -235,7 +235,7 @@ html,body{margin:0;background:var(--color-bg)}body{padding:24px 16px;max-width:1
       const del = compras.filter((r) => r.mes === mes);
       const total = d3.sum(del, (r) => +r.total);
       const totalAnt = ant ? d3.sum(compras.filter((r) => r.mes === ant), (r) => +r.total) : null;
-      const obras = d3.rollups(del, (v) => d3.sum(v, (r) => +r.total), (r) => r.obra).sort((a, b) => b[1] - a[1]);
+      const obras = d3.rollups(del.filter((r) => r.obra && r.obra !== 'Sin obra'), (v) => d3.sum(v, (r) => +r.total), (r) => r.obra).sort((a, b) => b[1] - a[1]);
       const provs = d3.rollups(del, (v) => d3.sum(v, (r) => +r.total), (r) => r.proveedor).sort((a, b) => b[1] - a[1]);
       return [{
         mes, mes_anterior: ant || '', total: Math.round(total), total_anterior: totalAnt == null ? null : Math.round(totalAnt),
